@@ -1,0 +1,30 @@
+# Builds the Android app whenever it changes. The finished app is under Actions: open the newest run, then "Artifacts".
+# It is signed with a throwaway key, so it's for trying: to get updates on your phone, build it with your own key (docs/ANDROID.md).
+# In your own copy, set your server's address first: Settings, Secrets and variables, Actions, Variables, KARU_URL.
+name: Android app
+on:
+  push:
+    paths: ["android/**", ".github/workflows/android.yml"]
+  pull_request:
+    paths: ["android/**"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - name: Your server's address, if you set one
+        run: if [ -n "$KARU_URL" ]; then echo "karu.url=$KARU_URL" > android/local.properties; fi
+        env: { KARU_URL: "${{ vars.KARU_URL }}" }
+      - run: ./gradlew :tube:assembleRelease --no-daemon
+        working-directory: android
+      - uses: actions/upload-artifact@v4
+        with:
+          name: karu-tube-apk
+          path: android/tube/build/outputs/apk/release/*.apk
+          if-no-files-found: error

@@ -1,0 +1,1 @@
+Play in the background: tick it in You → Settings, and the sound goes on when you leave the app or lock the screen (Pause / Play in the notification). Music on Home, from "Your music".

@@ -1,0 +1,12 @@
+{
+  "people": [
+    "Alex"
+  ],
+  "timezone": "Asia/Baku",
+  "server": {
+    "public_url": "https://karu.example.ts.net"
+  },
+  "paths": {
+    "data": "/tmp/karu-tube-test-data"
+  }
+}

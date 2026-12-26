@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- the play badge on Karu's face (Karu-tube's icon) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FF7A59" android:strokeColor="#1F1A17" android:strokeWidth="2.5"
+        android:pathData="M60,76a11,11 0 1,0 22,0a11,11 0 1,0 -22,0z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M67.6,70.5L76.9,76L67.6,81.5Z" />
+</vector>

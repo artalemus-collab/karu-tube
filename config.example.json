@@ -1,0 +1,5 @@
+{
+  "people": ["Alex", "Robin"],
+  "timezone": "Europe/Paris",
+  "server": {"public_url": ""}
+}

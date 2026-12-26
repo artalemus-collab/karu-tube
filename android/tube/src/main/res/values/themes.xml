@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- dark from the first frame: no white flash before the page draws -->
+    <style name="KaruTube" parent="@android:style/Theme.DeviceDefault.NoActionBar">
+        <item name="android:windowBackground">@color/tube_bg</item>
+        <item name="android:colorAccent">#FF7A59</item>
+    </style>
+</resources>

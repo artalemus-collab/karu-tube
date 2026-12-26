@@ -1,0 +1,40 @@
+plugins { id 'com.android.application' }
+
+// Karu-tube for Android: YouTube with Karu choosing what comes up (server: server/tube.py, page: server/karutube.*).
+// The app is the Karu-tube page in a WebView plus what a page can't do: full-screen video turned sideways, the back
+// button, Share -> Karu-tube from the YouTube app, the Takeout file picker, the screen kept on while a video plays.
+// Signed with your own key if you made one (docs/ANDROID.md), else this computer's debug key. Platform APIs only.
+// Your server's address goes in android/local.properties (karu.url=https://...), see docs/ANDROID.md
+def local = new Properties()
+def localFile = rootProject.file('local.properties')
+if (localFile.exists()) localFile.withInputStream { local.load(it) }
+def ks = new Properties()
+def ksFile = new File(System.getenv('HOME'), 'android/keystore.properties')
+if (ksFile.exists()) ksFile.withInputStream { ks.load(it) }
+
+android {
+    namespace 'net.karu.tube'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'net.karu.tube'
+        minSdk 30
+        targetSdk 35
+        versionCode 3
+        versionName '1.2'
+        buildConfigField 'String', 'KARU_URL', "\"${local['karu.url'] ?: ''}\""
+    }
+    signingConfigs {
+        if (ks['password']) release {
+            storeFile new File(System.getenv('HOME'), 'android/karu.keystore')
+            storePassword ks['password']
+            keyAlias 'karu'
+            keyPassword ks['password']
+        }
+    }
+    buildTypes { release { minifyEnabled false; signingConfig ks['password'] ? signingConfigs.release : signingConfigs.debug } }
+    buildFeatures { buildConfig true }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

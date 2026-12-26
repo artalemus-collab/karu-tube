@@ -1,0 +1,18 @@
+# Karu-tube's server. install.sh fills in @USER@ and @ROOT@.
+[Unit]
+Description=Karu-tube
+After=network-online.target ollama.service
+Wants=network-online.target
+
+[Service]
+# (--no-proxy-headers: address.py reads X-Forwarded-For itself, to tell the internet from home; uvicorn must not rewrite it)
+User=@USER@
+WorkingDirectory=@ROOT@/server
+ExecStart=@ROOT@/venv/bin/uvicorn app:app --host 127.0.0.1 --port 8720 --no-proxy-headers
+Environment=PYTHONUNBUFFERED=1
+Restart=always
+RestartSec=3
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target
